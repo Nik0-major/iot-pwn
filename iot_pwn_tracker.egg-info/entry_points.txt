@@ -1,0 +1,2 @@
+[console_scripts]
+iot-pwn = cli.main:cli

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "GDB",
+    "category": "debugger",
+    "description": "GNU \u8c03\u8bd5\u5668\uff0cLinux \u4e0b\u6700\u57fa\u7840\u7684\u4e8c\u8fdb\u5236\u8c03\u8bd5\u5de5\u5177\u3002\u652f\u6301\u65ad\u70b9\u3001\u5355\u6b65\u6267\u884c\u3001\u5185\u5b58\u67e5\u770b\u3001\u53cd\u6c47\u7f16\u7b49\u529f\u80fd\u3002",
+    "install_cmd": "sudo pacman -S gdb  # Arch\nsudo apt install gdb  # Ubuntu",
+    "usage_example": "gdb ./vulnerable_binary\n(gdb) break main\n(gdb) run\n(gdb) info registers\n(gdb) x/20wx $esp",
+    "documentation_url": "https://www.gnu.org/software/gdb/documentation/",
+    "related_points": ["\u6808\u7f13\u51b2\u533a\u6ea2\u51fa", "GDB\u4e0ePwndbg\u8c03\u8bd5\u6280\u672f"]
+  },
+  {
+    "name": "pwndbg",
+    "category": "debugger",
+    "description": "GDB \u7684 PWN \u4e13\u7528\u63d2\u4ef6\uff0c\u63d0\u4f9b\u589e\u5f3a\u7684\u5806\u5206\u6790\u3001\u53cd\u6c47\u7f16\u3001\u5185\u5b58\u53ef\u89c6\u5316\u7b49\u529f\u80fd\u3002",
+    "install_cmd": "git clone https://github.com/pwndbg/pwndbg\ncd pwndbg && ./setup.sh",
+    "usage_example": "gdb ./binary\npwndbg> checksec\npwndbg> vmmap\npwndbg> heap\npwndbg> bins\npwndbg> telescope $rsp 20",
+    "documentation_url": "https://github.com/pwndbg/pwndbg",
+    "related_points": ["GDB\u4e0ePwndbg\u8c03\u8bd5\u6280\u672f", "glibc\u5806\u7ba1\u7406\u5668\u539f\u7406"]
+  },
+  {
+    "name": "pwntools",
+    "category": "exploit_framework",
+    "description": "Python \u7684 CTF/\u6f0f\u6d1e\u5229\u7528\u6846\u67b6\u3002\u63d0\u4f9b\u8fdb\u7a0b\u4ea4\u4e92\u3001ROP \u6784\u5efa\u3001shellcode \u751f\u6210\u3001\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u5229\u7528\u7b49\u529f\u80fd\u3002",
+    "install_cmd": "pip install pwntools",
+    "usage_example": "from pwn import *\np = process('./binary')\npayload = b'A' * 40 + p64(win_addr)\np.sendline(payload)\np.interactive()",
+    "documentation_url": "https://docs.pwntools.com/",
+    "related_points": ["\u6808\u7f13\u51b2\u533a\u6ea2\u51fa", "ROP (Return Oriented Programming)", "Shellcode\u7f16\u5199"]
+  },
+  {
+    "name": "binwalk",
+    "category": "firmware_analysis",
+    "description": "\u56fa\u4ef6\u5206\u6790\u548c\u63d0\u53d6\u5de5\u5177\u3002\u53ef\u4ee5\u8bc6\u522b\u56fa\u4ef6\u4e2d\u5d4c\u5165\u7684\u6587\u4ef6\u7cfb\u7edf\u3001\u538b\u7f29\u6570\u636e\u3001\u52a0\u5bc6\u6570\u636e\u7b49\u3002",
+    "install_cmd": "pip install binwalk\n# \u6216 sudo pacman -S binwalk  # Arch",
+    "usage_example": "binwalk firmware.bin          # \u626b\u63cf\u56fa\u4ef6\nbinwalk -e firmware.bin       # \u63d0\u53d6\u6587\u4ef6\nbinwalk -E firmware.bin       # \u71b5\u5206\u6790",
+    "documentation_url": "https://github.com/ReFirmLabs/binwalk",
+    "related_points": ["\u56fa\u4ef6\u63d0\u53d6\u4e0e\u5206\u6790", "\u56fa\u4ef6\u540e\u95e8\u53d1\u73b0\u4e0e\u5206\u6790"]
+  },
+  {
+    "name": "Ghidra",
+    "category": "reverse_engineering",
+    "description": "NSA \u5f00\u6e90\u7684\u9006\u5411\u5de5\u7a0b\u5de5\u5177\u3002\u652f\u6301\u591a\u67b6\u6784\u53cd\u7f16\u8bd1\u3001\u53cd\u6c47\u7f16\uff0c\u5177\u6709\u5f3a\u5927\u7684\u811a\u672c\u6269\u5c55\u80fd\u529b\u3002",
+    "install_cmd": "# \u4e0b\u8f7d: https://ghidra-sre.org/\nsudo pacman -S ghidra  # Arch AUR\nsudo apt install ghidra  # Ubuntu (snap)",
+    "usage_example": "ghidraRun                     # \u542f\u52a8 GUI\n# \u5bfc\u5165\u4e8c\u8fdb\u5236 \u2192 Auto Analyze \u2192 \u67e5\u770b\u53cd\u7f16\u8bd1\u4ee3\u7801",
+    "documentation_url": "https://ghidra-sre.org/",
+    "related_points": ["\u56fa\u4ef6\u540e\u95e8\u53d1\u73b0\u4e0e\u5206\u6790", "ARM\u4e0eMIPS\u67b6\u6784\u57fa\u7840"]
+  },
+  {
+    "name": "radare2",
+    "category": "reverse_engineering",
+    "description": "\u5f00\u6e90\u7684\u547d\u4ee4\u884c\u9006\u5411\u5de5\u7a0b\u6846\u67b6\u3002\u652f\u6301\u53cd\u6c47\u7f16\u3001\u8c03\u8bd5\u3001\u5206\u6790\u3001\u6253\u8865\u4e01\u7b49\u529f\u80fd\u3002",
+    "install_cmd": "sudo pacman -S radare2  # Arch\nsudo apt install radare2  # Ubuntu",
+    "usage_example": "r2 ./binary\n[0x00400000]> aaa          # \u5206\u6790\u6240\u6709\u51fd\u6570\n[0x00400000]> afl          # \u5217\u51fa\u51fd\u6570\n[0x00400000]> pdf @main    # \u53cd\u6c47\u7f16 main\n[0x00400000]> VV @main     # \u53ef\u89c6\u5316\u63a7\u5236\u6d41\u56fe",
+    "documentation_url": "https://rada.re/n/",
+    "related_points": ["ARM\u4e0eMIPS\u67b6\u6784\u57fa\u7840", "\u56fa\u4ef6\u63d0\u53d6\u4e0e\u5206\u6790"]
+  },
+  {
+    "name": "QEMU",
+    "category": "emulation",
+    "description": "\u5f00\u6e90\u7684\u7cfb\u7edf\u6a21\u62df\u5668\u548c\u7528\u6237\u6001\u4eff\u771f\u5668\u3002\u53ef\u4ee5\u6a21\u62df ARM/MIPS \u7b49\u67b6\u6784\u7684\u4e8c\u8fdb\u5236\u548c\u5b8c\u6574\u7cfb\u7edf\u3002",
+    "install_cmd": "sudo pacman -S qemu-full  # Arch\nsudo apt install qemu-user qemu-system  # Ubuntu",
+    "usage_example": "# \u7528\u6237\u6001\u4eff\u771f\nqemu-arm ./arm_binary\n# \u7cfb\u7edf\u7ea7\u4eff\u771f\nqemu-system-arm -M versatilepb -kernel zImage -dtb versatile.dtb",
+    "documentation_url": "https://www.qemu.org/documentation/",
+    "related_points": ["\u56fa\u4ef6\u4eff\u771f\u4e0e\u52a8\u6001\u5206\u6790", "ARM\u4e0eMIPS\u67b6\u6784\u57fa\u7840"]
+  },
+  {
+    "name": "Wireshark",
+    "category": "network_analysis",
+    "description": "\u7f51\u7edc\u534f\u8bae\u5206\u6790\u5668\uff0c\u652f\u6301\u6355\u83b7\u548c\u5206\u6790\u7f51\u7edc\u6d41\u91cf\u3002\u5bf9\u4e8eIoT\u534f\u8bae\u5206\u6790\uff08MQTT/CoAP/BLE\uff09\u975e\u5e38\u6709\u7528\u3002",
+    "install_cmd": "sudo pacman -S wireshark-qt  # Arch\nsudo apt install wireshark  # Ubuntu",
+    "usage_example": "wireshark                  # \u542f\u52a8 GUI\ntshark -i eth0 -f 'port 1883'  # \u547d\u4ee4\u884c\u6355\u83b7MQTT\u6d41\u91cf",
+    "documentation_url": "https://www.wireshark.org/docs/",
+    "related_points": ["IoT\u67b6\u6784\u4e0e\u901a\u4fe1\u534f\u8bae", "IoT\u534f\u8bae\u5b89\u5168\u5206\u6790"]
+  },
+  {
+    "name": "ROPgadget",
+    "category": "exploit_tool",
+    "description": "\u5728\u4e8c\u8fdb\u5236\u6587\u4ef6\u4e2d\u641c\u7d22 ROP gadgets \u7684\u5de5\u5177\u3002\u652f\u6301\u591a\u79cd\u67b6\u6784\u548c\u6587\u4ef6\u683c\u5f0f\u3002",
+    "install_cmd": "pip install ROPgadget",
+    "usage_example": "ROPgadget --binary ./vuln\nROPgadget --binary ./vuln --ropchain  # \u81ea\u52a8\u751f\u6210 ROP \u94fe\nROPgadget --binary ./vuln --only 'pop|ret'",
+    "documentation_url": "https://github.com/JonathanSalwan/ROPgadget",
+    "related_points": ["ROP (Return Oriented Programming)", "ret2libc\u6280\u672f"]
+  },
+  {
+    "name": "checksec",
+    "category": "analysis",
+    "description": "\u68c0\u67e5\u4e8c\u8fdb\u5236\u6587\u4ef6\u7684\u5b89\u5168\u4fdd\u62a4\u673a\u5236\uff08NX, Canary, PIE, RELRO\u7b49\uff09\u3002",
+    "install_cmd": "pip install pwntools  # checksec \u5305\u542b\u5728 pwntools \u4e2d\n# \u6216\u72ec\u7acb\u5b89\u88c5: https://github.com/slimm609/checksec.sh",
+    "usage_example": "checksec --file=./binary\n# \u6216\u5728 pwntools \u4e2d:\nfrom pwn import *\nprint(ELF('./binary').checksec())",
+    "documentation_url": "https://github.com/slimm609/checksec.sh",
+    "related_points": ["\u4fdd\u62a4\u673a\u5236\u4e0e\u7ed5\u8fc7"]
+  },
+  {
+    "name": "Nmap",
+    "category": "network_analysis",
+    "description": "\u7f51\u7edc\u53d1\u73b0\u548c\u5b89\u5168\u5ba1\u8ba1\u5de5\u5177\u3002\u53ef\u4ee5\u626b\u63cf\u7aef\u53e3\u3001\u8bc6\u522b\u670d\u52a1\u3001\u68c0\u6d4b\u64cd\u4f5c\u7cfb\u7edf\u3002",
+    "install_cmd": "sudo pacman -S nmap  # Arch\nsudo apt install nmap  # Ubuntu",
+    "usage_example": "nmap -sV -sC 192.168.1.1     # \u670d\u52a1\u7248\u672c + \u9ed8\u8ba4\u811a\u672c\u626b\u63cf\nnmap -p- 192.168.1.1         # \u5168\u7aef\u53e3\u626b\u63cf\nnmap --script vuln 192.168.1.1  # \u6f0f\u6d1e\u626b\u63cf",
+    "documentation_url": "https://nmap.org/book/man.html",
+    "related_points": ["IoT\u8bbe\u5907\u4fe1\u606f\u6536\u96c6\u4e0e\u4fa6\u5bdf"]
+  },
+  {
+    "name": "seccomp-tools",
+    "category": "analysis",
+    "description": "\u5206\u6790\u548c\u8c03\u8bd5 seccomp \u6c99\u7bb1\u89c4\u5219\u7684\u5de5\u5177\u3002\u53ef\u4ee5\u67e5\u770b\u7a0b\u5e8f\u5141\u8bb8\u7684\u7cfb\u7edf\u8c03\u7528\u3002",
+    "install_cmd": "gem install seccomp-tools",
+    "usage_example": "seccomp-tools dump ./sandbox_binary\n# \u663e\u793a seccomp \u89c4\u5219\uff0c\u8bc6\u522b\u53ef\u7528\u7cfb\u7edf\u8c03\u7528",
+    "documentation_url": "https://github.com/david942j/seccomp-tools",
+    "related_points": ["\u6c99\u7bb1\u9003\u9038 (Sandbox Escape)"]
+  }
+]

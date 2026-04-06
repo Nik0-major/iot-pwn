@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Baby Stack - \u6808\u6ea2\u51fa\u5165\u95e8",
+    "description": "\u4e00\u4e2a\u7b80\u5355\u7684\u6808\u7f13\u51b2\u533a\u6ea2\u51fa\u7ec3\u4e60\u3002\u7a0b\u5e8f\u4f7f\u7528 gets() \u8bfb\u53d6\u8f93\u5165\uff0c\u65e0\u4efb\u4f55\u4fdd\u62a4\u673a\u5236\u3002\u4f60\u9700\u8981\u8986\u76d6\u8fd4\u56de\u5730\u5740\uff0c\u8df3\u8f6c\u5230 win() \u51fd\u6570\u83b7\u53d6 flag\u3002",
+    "category": "pwn",
+    "difficulty": 1,
+    "hints": ["\u4f7f\u7528 checksec \u68c0\u67e5\u4fdd\u62a4\u673a\u5236", "\u7528 cyclic \u786e\u5b9a\u504f\u79fb\u91cf", "\u627e\u5230 win() \u51fd\u6570\u7684\u5730\u5740"],
+    "related_point_title": "\u6808\u7f13\u51b2\u533a\u6ea2\u51fa"
+  },
+  {
+    "title": "Format Me - \u683c\u5f0f\u5316\u5b57\u7b26\u4e32",
+    "description": "\u7a0b\u5e8f\u76f4\u63a5\u5c06\u7528\u6237\u8f93\u5165\u4f20\u7ed9 printf\uff0c\u5b58\u5728\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u6f0f\u6d1e\u3002\u4f60\u9700\u8981\u5229\u7528\u8be5\u6f0f\u6d1e\u8bfb\u53d6\u6808\u4e0a\u7684 flag \u53d8\u91cf\u3002",
+    "category": "pwn",
+    "difficulty": 1,
+    "hints": ["\u5c1d\u8bd5\u8f93\u5165 %x %x %x \u67e5\u770b\u6808\u5185\u5bb9", "\u4f7f\u7528 %s \u8bfb\u53d6\u5b57\u7b26\u4e32", "\u8ba1\u7b97 flag \u53d8\u91cf\u5728\u6808\u4e0a\u7684\u504f\u79fb"],
+    "related_point_title": "\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u6f0f\u6d1e"
+  },
+  {
+    "title": "Shellcode Runner - \u6ce8\u5165\u6267\u884c",
+    "description": "\u7a0b\u5e8f\u8bfb\u53d6\u7528\u6237\u8f93\u5165\u5e76\u8df3\u8f6c\u6267\u884c\u3002NX \u672a\u5f00\u542f\uff0c\u4f60\u9700\u8981\u7f16\u5199\u6216\u751f\u6210 shellcode \u83b7\u53d6 shell\u3002",
+    "category": "pwn",
+    "difficulty": 2,
+    "hints": ["\u4f7f\u7528 pwntools \u7684 shellcraft.sh() \u751f\u6210 shellcode", "\u6ce8\u610f shellcode \u957f\u5ea6\u9650\u5236", "\u786e\u4fdd\u65e0\u7a7a\u5b57\u8282"],
+    "related_point_title": "Shellcode\u7f16\u5199"
+  },
+  {
+    "title": "ROP Chain - \u57fa\u7840 ROP",
+    "description": "\u7a0b\u5e8f\u5f00\u542f\u4e86 NX \u4fdd\u62a4\uff0c\u65e0\u6cd5\u76f4\u63a5\u6267\u884c shellcode\u3002\u4f60\u9700\u8981\u6784\u9020 ROP \u94fe\u8c03\u7528 system(\"/bin/sh\") \u83b7\u53d6 shell\u3002",
+    "category": "pwn",
+    "difficulty": 3,
+    "hints": ["\u7528 ROPgadget \u641c\u7d22\u53ef\u7528 gadgets", "\u6cc4\u9732 libc \u5730\u5740\u4ee5\u7ed5\u8fc7 ASLR", "\u6784\u9020 puts(got.puts) \u6cc4\u9732\u5730\u5740"],
+    "related_point_title": "ROP (Return Oriented Programming)"
+  },
+  {
+    "title": "Heap Baby - \u5806\u5165\u95e8",
+    "description": "Use After Free \u5165\u95e8\u9898\u3002\u7a0b\u5e8f\u5141\u8bb8\u521b\u5efa\u548c\u91ca\u653e note \u5bf9\u8c61\uff0c\u4f46\u91ca\u653e\u540e\u672a\u6e05\u9664\u6307\u9488\u3002\u5229\u7528 UAF \u6765\u6267\u884c win \u51fd\u6570\u3002",
+    "category": "pwn",
+    "difficulty": 3,
+    "hints": ["\u89c2\u5bdf\u7a0b\u5e8f\u7684\u83dc\u5355\u529f\u80fd", "\u91ca\u653e note \u540e\u518d\u5206\u914d\u76f8\u540c\u5927\u5c0f\u7684 chunk", "\u8986\u76d6\u51fd\u6570\u6307\u9488\u4e3a win \u5730\u5740"],
+    "related_point_title": "Use After Free (UAF)"
+  },
+  {
+    "title": "Fastbin Fury - Fastbin\u653b\u51fb",
+    "description": "\u5229\u7528 fastbin double free \u6f0f\u6d1e\uff0c\u5b9e\u73b0\u4efb\u610f\u5730\u5740\u5199\uff0c\u4fee\u6539 __malloc_hook \u4e3a one_gadget \u5730\u5740\u3002",
+    "category": "pwn",
+    "difficulty": 4,
+    "hints": ["\u786e\u8ba4 glibc \u7248\u672c\u548c fastbin \u5927\u5c0f\u9650\u5236", "\u6784\u9020 free(a) -> free(b) -> free(a) \u7684\u5e8f\u5217", "\u5728 __malloc_hook \u9644\u8fd1\u5bfb\u627e\u5408\u6cd5\u7684 size \u503c"],
+    "related_point_title": "Fastbin Attack"
+  },
+  {
+    "title": "Sandbox ORW - \u6c99\u7bb1\u9003\u9038",
+    "description": "\u7a0b\u5e8f\u5f00\u542f\u4e86 seccomp \u6c99\u7bb1\uff0c\u7981\u6b62\u4e86 execve\u3002\u4f60\u9700\u8981\u4f7f\u7528 open/read/write \u7cfb\u7edf\u8c03\u7528\u8bfb\u53d6 flag \u6587\u4ef6\u3002",
+    "category": "pwn",
+    "difficulty": 4,
+    "hints": ["\u7528 seccomp-tools \u5206\u6790\u5141\u8bb8\u7684\u7cfb\u7edf\u8c03\u7528", "\u6784\u9020 open('flag') + read(fd, buf, size) + write(1, buf, size)", "\u53ef\u4ee5\u4f7f\u7528 pwntools \u7684 shellcraft \u751f\u6210 ORW shellcode"],
+    "related_point_title": "\u6c99\u7bb1\u9003\u9028 (Sandbox Escape)"
+  },
+  {
+    "title": "Firmware Secrets - \u56fa\u4ef6\u5206\u6790\u5165\u95e8",
+    "description": "\u5206\u6790\u4e00\u4e2a\u6a21\u62df\u7684 IoT \u56fa\u4ef6\u6587\u4ef6\uff0c\u63d0\u53d6\u6587\u4ef6\u7cfb\u7edf\u5e76\u627e\u5230\u786c\u7f16\u7801\u7684\u51ed\u636e\u3002",
+    "category": "firmware",
+    "difficulty": 2,
+    "hints": ["\u4f7f\u7528 binwalk -e \u63d0\u53d6\u56fa\u4ef6", "\u68c0\u67e5 /etc/passwd \u548c /etc/shadow", "\u641c\u7d22\u914d\u7f6e\u6587\u4ef6\u4e2d\u7684\u786c\u7f16\u7801\u5bc6\u7801"],
+    "related_point_title": "\u56fa\u4ef6\u63d0\u53d6\u4e0e\u5206\u6790"
+  },
+  {
+    "title": "MQTT Spy - MQTT\u534f\u8bae\u5b89\u5168",
+    "description": "\u4e00\u4e2a\u672a\u52a0\u5bc6\u7684 MQTT Broker \u6b63\u5728\u8fd0\u884c\u3002\u4f60\u9700\u8981\u8ba2\u9605\u6240\u6709\u4e3b\u9898\uff0c\u627e\u5230\u6cc4\u9732\u7684\u654f\u611f\u4fe1\u606f\u3002",
+    "category": "iot_protocol",
+    "difficulty": 2,
+    "hints": ["\u4f7f\u7528 mosquitto_sub -t '#' \u8ba2\u9605\u6240\u6709\u4e3b\u9898", "\u68c0\u67e5\u662f\u5426\u5b58\u5728\u672a\u6388\u6743\u8bbf\u95ee", "\u5206\u6790\u4f20\u8f93\u7684\u6570\u636e\u683c\u5f0f"],
+    "related_point_title": "IoT\u534f\u8bae\u5b89\u5168\u5206\u6790"
+  },
+  {
+    "title": "Router Backdoor - \u8def\u7531\u5668\u540e\u95e8\u53d1\u73b0",
+    "description": "\u5206\u6790\u4e00\u4e2a\u8def\u7531\u5668\u56fa\u4ef6\uff0c\u53d1\u73b0\u9690\u85cf\u7684\u540e\u95e8\u8d26\u6237\u548c\u672a\u6587\u6863\u5316\u7684\u7ba1\u7406\u63a5\u53e3\u3002",
+    "category": "firmware",
+    "difficulty": 3,
+    "hints": ["\u63d0\u53d6\u56fa\u4ef6\u5e76\u5206\u6790\u542f\u52a8\u811a\u672c", "\u7528 Ghidra \u53cd\u7f16\u8bd1\u5173\u952e\u4e8c\u8fdb\u5236", "\u641c\u7d22\u7f51\u7edc\u670d\u52a1\u76d1\u542c\u7684\u7aef\u53e3"],
+    "related_point_title": "\u56fa\u4ef6\u540e\u95e8\u53d1\u73b0\u4e0e\u5206\u6790"
+  },
+  {
+    "title": "UART Shell - \u4e32\u53e3\u8c03\u8bd5\u5b9e\u6218",
+    "description": "\u6a21\u62df\u901a\u8fc7 UART \u63a5\u53e3\u83b7\u53d6 IoT \u8bbe\u5907\u7684 root shell\u3002\u5206\u6790\u4e32\u53e3\u8f93\u51fa\uff0c\u8bc6\u522b\u542f\u52a8\u6d41\u7a0b\u548c\u767b\u5f55\u63a5\u53e3\u3002",
+    "category": "iot_protocol",
+    "difficulty": 3,
+    "hints": ["\u5206\u6790 bootloader \u8f93\u51fa\u4fe1\u606f", "\u5c1d\u8bd5\u5728\u542f\u52a8\u8fc7\u7a0b\u4e2d\u4e2d\u65ad\u8fdb\u5165 U-Boot", "\u68c0\u67e5\u662f\u5426\u6709\u9ed8\u8ba4\u51ed\u636e"],
+    "related_point_title": "UART\u4e32\u53e3\u8c03\u8bd5"
+  },
+  {
+    "title": "ret2libc Classic - \u7ecf\u5178 ret2libc",
+    "description": "ASLR + NX \u5f00\u542f\uff0c\u4f46\u65e0 PIE\u3002\u9700\u8981\u6cc4\u9732 libc \u5730\u5740\u5e76\u6784\u9020 ROP \u94fe\u8c03\u7528 system(\"/bin/sh\")\u3002",
+    "category": "pwn",
+    "difficulty": 3,
+    "hints": ["\u7b2c\u4e00\u6b21 payload: puts(got['puts']) + ret2main", "\u8ba1\u7b97 libc \u57fa\u5740: leak - libc.sym['puts']", "\u7b2c\u4e8c\u6b21 payload: system('/bin/sh')"],
+    "related_point_title": "ret2libc\u6280\u672f"
+  }
+]

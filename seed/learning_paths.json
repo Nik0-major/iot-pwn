@@ -1,0 +1,414 @@
+[
+  {
+    "name": "IoT\u5b89\u5168\u5b66\u4e60\u8def\u5f84",
+    "domain": "iot",
+    "description": "\u4ece\u57fa\u7840\u5230\u9ad8\u7ea7\uff0c\u7cfb\u7edf\u5b66\u4e60\u7269\u8054\u7f51\u5b89\u5168\u653b\u9632\u6280\u672f\uff0c\u6db5\u76d6\u56fa\u4ef6\u5206\u6790\u3001\u786c\u4ef6\u8c03\u8bd5\u3001\u534f\u8bae\u5b89\u5168\u3001\u6f0f\u6d1e\u5229\u7528\u7b49\u65b9\u5411",
+    "icon": "\ud83d\udce1",
+    "stages": [
+      {
+        "name": "\u5165\u95e8\u9636\u6bb5 - IoT\u57fa\u7840",
+        "level": "beginner",
+        "order_index": 1,
+        "description": "\u4e86\u89e3IoT\u67b6\u6784\u3001\u5e38\u89c1\u534f\u8bae\u548c\u5d4c\u5165\u5f0f\u7cfb\u7edf\u57fa\u7840",
+        "knowledge_points": [
+          {
+            "title": "IoT\u67b6\u6784\u4e0e\u901a\u4fe1\u534f\u8bae",
+            "principle": "IoT\u7cfb\u7edf\u901a\u5e38\u7531\u611f\u77e5\u5c42\u3001\u7f51\u7edc\u5c42\u3001\u5e73\u53f0\u5c42\u548c\u5e94\u7528\u5c42\u7ec4\u6210\u3002\u6838\u5fc3\u534f\u8bae\u5305\u62ec MQTT\uff08\u8f7b\u91cf\u7ea7\u53d1\u5e03/\u8ba2\u9605\u534f\u8bae\uff09\u3001CoAP\uff08\u53d7\u9650\u5e94\u7528\u534f\u8bae\uff09\u3001Zigbee\u3001BLE\uff08\u4f4e\u529f\u8017\u84dd\u7259\uff09\u7b49\u3002\u7406\u89e3\u8fd9\u4e9b\u534f\u8bae\u7684\u5de5\u4f5c\u539f\u7406\u548c\u5b89\u5168\u5f31\u70b9\u662f IoT \u5b89\u5168\u7684\u57fa\u7840\u3002\u4f8b\u5982 MQTT \u9ed8\u8ba4\u65e0\u8ba4\u8bc1\uff0cCoAP \u4f7f\u7528 UDP \u53ef\u80fd\u906d\u53d7\u4e2d\u95f4\u4eba\u653b\u51fb\u3002",
+            "resources": [
+              {"type": "article", "title": "MQTT\u534f\u8bae\u5b89\u5168\u5206\u6790", "url": "https://www.hivemq.com/mqtt-security-fundamentals/"},
+              {"type": "book", "title": "\u300aIoT Penetration Testing Cookbook\u300b", "chapter": "Chapter 1-2"},
+              {"type": "video", "title": "IoT Security Architecture Overview", "url": "https://www.youtube.com/results?search_query=iot+security+architecture"}
+            ],
+            "tools": ["wireshark", "mosquitto"],
+            "difficulty": 1,
+            "estimated_hours": 4
+          },
+          {
+            "title": "\u5d4c\u5165\u5f0fLinux\u57fa\u7840",
+            "principle": "\u5927\u91cf IoT \u8bbe\u5907\u8fd0\u884c\u5d4c\u5165\u5f0f Linux \u7cfb\u7edf\u3002\u9700\u8981\u638c\u63e1\u4ea4\u53c9\u7f16\u8bd1\u3001\u6587\u4ef6\u7cfb\u7edf\u7ed3\u6784\uff08squashfs, jffs2, ubifs\uff09\u3001busybox \u5de5\u5177\u96c6\u3001init \u7cfb\u7edf\u7b49\u57fa\u672c\u6982\u5ff5\u3002\u4e86\u89e3 /etc/passwd\u3001/etc/shadow \u5bc6\u7801\u5b58\u50a8\uff0c\u5e38\u89c1\u670d\u52a1\u914d\u7f6e\uff08telnetd, httpd, dropbear\uff09\u4ee5\u53ca\u5982\u4f55\u4ece\u56fa\u4ef6\u4e2d\u63d0\u53d6\u548c\u5206\u6790\u8fd9\u4e9b\u4fe1\u606f\u3002",
+            "resources": [
+              {"type": "article", "title": "Embedded Linux Wiki", "url": "https://elinux.org/Main_Page"},
+              {"type": "book", "title": "\u300aMastering Embedded Linux Programming\u300b", "chapter": "Chapter 1-5"},
+              {"type": "article", "title": "BusyBox\u5b98\u65b9\u6587\u6863", "url": "https://busybox.net/about.html"}
+            ],
+            "tools": ["qemu", "buildroot"],
+            "difficulty": 2,
+            "estimated_hours": 6
+          },
+          {
+            "title": "ARM\u4e0eMIPS\u67b6\u6784\u57fa\u7840",
+            "principle": "IoT \u8bbe\u5907\u4e3b\u8981\u4f7f\u7528 ARM \u548c MIPS \u67b6\u6784\u5904\u7406\u5668\u3002ARM \u91c7\u7528\u7cbe\u7b80\u6307\u4ee4\u96c6(RISC)\uff0c\u5177\u670916\u4e2a\u901a\u7528\u5bc4\u5b58\u5668(R0-R15)\uff0c\u5176\u4e2d R13(SP), R14(LR), R15(PC)\u3002MIPS \u4e5f\u662f RISC \u67b6\u6784\uff0c\u670932\u4e2a\u901a\u7528\u5bc4\u5b58\u5668\uff0c\u4f7f\u7528\u5ef6\u8fdf\u69fd\u3002\u7406\u89e3\u8fd9\u4e9b\u67b6\u6784\u7684\u8c03\u7528\u7ea6\u5b9a\u3001\u6808\u5e03\u5c40\u548c\u5e38\u89c1\u6c47\u7f16\u6307\u4ee4\u5bf9\u4e8e\u56fa\u4ef6\u9006\u5411\u548c\u6f0f\u6d1e\u5229\u7528\u81f3\u5173\u91cd\u8981\u3002",
+            "resources": [
+              {"type": "article", "title": "ARM Assembly Tutorial", "url": "https://azeria-labs.com/writing-arm-assembly-part-1/"},
+              {"type": "book", "title": "\u300aSee MIPS Run\u300b", "chapter": "Chapter 1-3"},
+              {"type": "article", "title": "ARM vs MIPS \u67b6\u6784\u5bf9\u6bd4", "url": "https://en.wikipedia.org/wiki/Comparison_of_instruction_set_architectures"}
+            ],
+            "tools": ["qemu", "gdb-multiarch", "radare2"],
+            "difficulty": 2,
+            "estimated_hours": 8
+          },
+          {
+            "title": "\u7269\u8054\u7f51\u5e38\u89c1\u5b89\u5168\u98ce\u9669",
+            "principle": "\u7269\u8054\u7f51\u8bbe\u5907\u5e38\u89c1\u5b89\u5168\u95ee\u9898\u5305\u62ec\uff1a1) \u9ed8\u8ba4\u5bc6\u7801/\u786c\u7f16\u7801\u5bc6\u7801\uff08\u5982admin/admin\uff09\uff1b2) \u672a\u52a0\u5bc6\u901a\u4fe1\uff08\u660e\u6587\u4f20\u8f93\u654f\u611f\u6570\u636e\uff09\uff1b3) \u672a\u6388\u6743\u8bbf\u95ee\uff08\u65e0\u8ba4\u8bc1\u7684API\u63a5\u53e3\uff09\uff1b4) \u8fc7\u65f6\u7ec4\u4ef6/\u56fa\u4ef6\u65e0\u6cd5\u66f4\u65b0\uff1b5) \u4e0d\u5b89\u5168\u7684Web\u7ba1\u7406\u754c\u9762\u3002OWASP IoT Top 10 \u662f\u5b66\u4e60\u8fd9\u4e9b\u98ce\u9669\u7684\u91cd\u8981\u53c2\u8003\u3002",
+            "resources": [
+              {"type": "article", "title": "OWASP IoT Top 10", "url": "https://owasp.org/www-project-internet-of-things-top-10/"},
+              {"type": "article", "title": "IoT\u5b89\u5168\u5a01\u80c1\u6982\u89c8", "url": "https://www.cisa.gov/topics/internet-things-iot"},
+              {"type": "video", "title": "IoT\u5b89\u5168\u5165\u95e8\u8bb2\u5ea7", "url": "https://www.youtube.com/results?search_query=iot+security+intro"}
+            ],
+            "tools": ["nmap", "shodan"],
+            "difficulty": 1,
+            "estimated_hours": 3
+          },
+          {
+            "title": "IoT\u8bbe\u5907\u4fe1\u606f\u6536\u96c6\u4e0e\u4fa6\u5bdf",
+            "principle": "\u5bf9IoT\u8bbe\u5907\u8fdb\u884c\u5b89\u5168\u8bc4\u4f30\u7684\u7b2c\u4e00\u6b65\u662f\u4fe1\u606f\u6536\u96c6\u3002\u5305\u62ec\uff1a\u7f51\u7edc\u626b\u63cf\uff08Nmap\u53d1\u73b0\u5f00\u653e\u7aef\u53e3\u548c\u670d\u52a1\uff09\u3001\u670d\u52a1\u679a\u4e3e\u3001\u56fa\u4ef6\u7248\u672c\u8bc6\u522b\u3001Web\u7ba1\u7406\u754c\u9762\u6d4b\u8bd5\u3001API\u63a5\u53e3\u53d1\u73b0\u3002\u4f7f\u7528Shodan/Censys\u7b49\u641c\u7d22\u5f15\u64ce\u53ef\u4ee5\u53d1\u73b0\u66b4\u9732\u5728\u4e92\u8054\u7f51\u4e0a\u7684IoT\u8bbe\u5907\u3002",
+            "resources": [
+              {"type": "article", "title": "Nmap IoT\u8bbe\u5907\u626b\u63cf\u6307\u5357", "url": "https://nmap.org/book/man.html"},
+              {"type": "article", "title": "Shodan\u4f7f\u7528\u6559\u7a0b", "url": "https://www.shodan.io/"},
+              {"type": "book", "title": "\u300aThe IoT Hacker\u2019s Handbook\u300b", "chapter": "Chapter 3"}
+            ],
+            "tools": ["nmap", "shodan"],
+            "difficulty": 1,
+            "estimated_hours": 4
+          }
+        ]
+      },
+      {
+        "name": "\u8fdb\u9636\u9636\u6bb5 - \u56fa\u4ef6\u4e0e\u786c\u4ef6",
+        "level": "intermediate",
+        "order_index": 2,
+        "description": "\u638c\u63e1\u56fa\u4ef6\u63d0\u53d6\u5206\u6790\u3001\u786c\u4ef6\u8c03\u8bd5\u63a5\u53e3\u3001\u534f\u8bae\u9006\u5411\u7b49\u5b9e\u6218\u6280\u80fd",
+        "knowledge_points": [
+          {
+            "title": "\u56fa\u4ef6\u63d0\u53d6\u4e0e\u5206\u6790",
+            "principle": "\u56fa\u4ef6\u5206\u6790\u662fIoT\u5b89\u5168\u7684\u6838\u5fc3\u6280\u80fd\u3002\u4f7f\u7528 binwalk \u8bc6\u522b\u56fa\u4ef6\u4e2d\u7684\u6587\u4ef6\u7cfb\u7edf\u3001\u538b\u7f29\u7b97\u6cd5\u548c\u5d4c\u5165\u7684\u6587\u4ef6\u3002\u63d0\u53d6\u6b65\u9aa4\uff1a1) binwalk -e firmware.bin \u81ea\u52a8\u63d0\u53d6\uff1b2) \u5206\u6790\u6587\u4ef6\u7cfb\u7edf\u7ed3\u6784\uff1b3) \u67e5\u627e\u914d\u7f6e\u6587\u4ef6\u3001\u5bc6\u7801\u6587\u4ef6\u3001\u542f\u52a8\u811a\u672c\uff1b4) \u4f7f\u7528 strings/grep \u641c\u7d22\u654f\u611f\u4fe1\u606f\u3002firmware-mod-kit \u53ef\u7528\u4e8e\u56fa\u4ef6\u4fee\u6539\u548c\u91cd\u6253\u5305\u3002",
+            "resources": [
+              {"type": "article", "title": "Binwalk\u56fa\u4ef6\u5206\u6790\u5b9e\u6218", "url": "https://github.com/ReFirmLabs/binwalk"},
+              {"type": "book", "title": "\u300aPractical IoT Hacking\u300b", "chapter": "Chapter 5-6"},
+              {"type": "article", "title": "Firmware-Mod-Kit\u4f7f\u7528\u6307\u5357", "url": "https://github.com/rampageX/firmware-mod-kit"}
+            ],
+            "tools": ["binwalk", "firmware-mod-kit", "sasquatch"],
+            "difficulty": 3,
+            "estimated_hours": 8
+          },
+          {
+            "title": "JTAG\u8c03\u8bd5\u6280\u672f",
+            "principle": "JTAG (Joint Test Action Group) \u662f\u4e00\u79cd\u786c\u4ef6\u8c03\u8bd5\u63a5\u53e3\u6807\u51c6\uff0c\u5141\u8bb8\u76f4\u63a5\u8bbf\u95ee\u5904\u7406\u5668\u7684\u8c03\u8bd5\u7aef\u53e3\u3002\u901a\u8fc7 JTAG \u53ef\u4ee5\uff1a1) \u8bfb\u53d6/\u5199\u5165 Flash \u5b58\u50a8\u5668\u30022) \u5355\u6b65\u8c03\u8bd5 CPU\uff1b3) \u63d0\u53d6\u56fa\u4ef6\uff1b4) \u7ed5\u8fc7\u5b89\u5168\u673a\u5236\u3002\u5e38\u7528\u5de5\u5177\u5305\u62ec OpenOCD\u3001JTAGulator\uff08\u81ea\u52a8\u8bc6\u522b\u5f15\u811a\uff09\u3002\u5728\u5b89\u5168\u8bc4\u4f30\u4e2d\uff0c\u5bfb\u627e\u672a\u7981\u7528\u7684 JTAG \u63a5\u53e3\u662f\u91cd\u8981\u7684\u653b\u51fb\u9762\u3002",
+            "resources": [
+              {"type": "article", "title": "JTAG\u8c03\u8bd5\u5165\u95e8\u6559\u7a0b", "url": "https://wrongbaud.github.io/posts/jtag-hdd/"},
+              {"type": "book", "title": "\u300aThe Hardware Hacking Handbook\u300b", "chapter": "Chapter 4"},
+              {"type": "video", "title": "JTAGulator\u5b9e\u6218\u6f14\u793a", "url": "https://www.youtube.com/results?search_query=jtagulator+tutorial"}
+            ],
+            "tools": ["openocd", "jtagulator"],
+            "difficulty": 3,
+            "estimated_hours": 6
+          },
+          {
+            "title": "UART\u4e32\u53e3\u8c03\u8bd5",
+            "principle": "UART (Universal Asynchronous Receiver-Transmitter) \u662f\u6700\u5e38\u89c1\u7684\u786c\u4ef6\u8c03\u8bd5\u63a5\u53e3\u3002\u8bb8\u591aIoT\u8bbe\u5907\u4fdd\u7559\u4e86 UART \u63a5\u53e3\u7528\u4e8e\u5f00\u53d1\u8c03\u8bd5\uff0c\u5e38\u5e38\u53ef\u4ee5\u83b7\u5f97 root shell\u3002\u5173\u952e\u6b65\u9aa4\uff1a1) \u7528\u4e07\u7528\u8868/\u903b\u8f91\u5206\u6790\u4eea\u8bc6\u522bTX\u3001RX\u3001GND\u5f15\u811a\uff1b2) \u786e\u5b9a\u6ce2\u7279\u7387\uff08\u5e38\u89c1 9600/115200\uff09\uff1b3) \u4f7f\u7528USB\u8f6c\u4e32\u53e3\u9002\u914d\u5668\u8fde\u63a5\uff1b4) \u7528 minicom/screen \u8fdb\u884c\u4ea4\u4e92\u3002",
+            "resources": [
+              {"type": "article", "title": "UART\u786c\u4ef6Hacking\u6307\u5357", "url": "https://www.hackers-arise.com/post/iot-hacking-part-2-uart"},
+              {"type": "book", "title": "\u300aPractical IoT Hacking\u300b", "chapter": "Chapter 7"},
+              {"type": "article", "title": "\u4f7f\u7528\u903b\u8f91\u5206\u6790\u4eea\u8c03\u8bd5UART", "url": "https://saleae.com/"}
+            ],
+            "tools": ["minicom", "screen", "logic-analyzer"],
+            "difficulty": 3,
+            "estimated_hours": 5
+          },
+          {
+            "title": "IoT\u534f\u8bae\u5b89\u5168\u5206\u6790",
+            "principle": "\u6df1\u5165\u5206\u6790IoT\u534f\u8bae\u7684\u5b89\u5168\u6027\uff1aMQTT \u672a\u6388\u6743\u8ba2\u9605/\u53d1\u5e03\u3001CoAP \u4f2a\u9020\u54cd\u5e94\u3001BLE \u5d4c\u63a2\u548c\u4e2d\u95f4\u4eba\u653b\u51fb\u3001Zigbee \u5bc6\u94a5\u5d4c\u63a2\u3002\u5b66\u4e60\u4f7f\u7528 Wireshark \u6355\u83b7\u548c\u5206\u6790IoT\u534f\u8bae\u6d41\u91cf\uff0c\u8bc6\u522b\u5b89\u5168\u5f31\u70b9\u3002\u4e86\u89e3 TLS/DTLS \u5728IoT\u573a\u666f\u4e2d\u7684\u5e94\u7528\u548c\u9650\u5236\u3002",
+            "resources": [
+              {"type": "article", "title": "MQTT\u5b89\u5168\u6700\u4f73\u5b9e\u8df5", "url": "https://www.hivemq.com/mqtt-security-fundamentals/"},
+              {"type": "article", "title": "BLE\u5b89\u5168\u5206\u6790\u5de5\u5177", "url": "https://github.com/securing/gattacker"},
+              {"type": "book", "title": "\u300aIoT Penetration Testing Cookbook\u300b", "chapter": "Chapter 4-5"}
+            ],
+            "tools": ["wireshark", "mosquitto", "gattacker"],
+            "difficulty": 3,
+            "estimated_hours": 6
+          },
+          {
+            "title": "\u56fa\u4ef6\u4eff\u771f\u4e0e\u52a8\u6001\u5206\u6790",
+            "principle": "\u4f7f\u7528 QEMU \u4eff\u771fARM/MIPS\u56fa\u4ef6\uff0c\u65e0\u9700\u5b9e\u4f53\u786c\u4ef6\u5373\u53ef\u8fdb\u884c\u52a8\u6001\u5206\u6790\u548c\u8c03\u8bd5\u3002\u5173\u952e\u6b65\u9aa4\uff1a1) \u4ece\u56fa\u4ef6\u4e2d\u63d0\u53d6\u6587\u4ef6\u7cfb\u7edf\uff1b2) \u4f7f\u7528 qemu-user/qemu-system \u542f\u52a8\u4e8c\u8fdb\u5236\uff1b3) \u7528 chroot \u6a21\u62df\u8fd0\u884c\u73af\u5883\uff1b4) \u914d\u5408 gdb-multiarch \u8fdb\u884c\u8fdc\u7a0b\u8c03\u8bd5\u3002firmadyne/FirmAE \u7b49\u5de5\u5177\u53ef\u4ee5\u81ea\u52a8\u5316\u56fa\u4ef6\u4eff\u771f\u6d41\u7a0b\u3002",
+            "resources": [
+              {"type": "article", "title": "QEMU\u56fa\u4ef6\u4eff\u771f\u5b9e\u6218", "url": "https://azeria-labs.com/emulate-raspberry-pi-with-qemu/"},
+              {"type": "article", "title": "Firmadyne\u56fa\u4ef6\u4eff\u771f\u6846\u67b6", "url": "https://github.com/firmadyne/firmadyne"},
+              {"type": "book", "title": "\u300aPractical IoT Hacking\u300b", "chapter": "Chapter 8"}
+            ],
+            "tools": ["qemu", "gdb-multiarch", "firmadyne"],
+            "difficulty": 4,
+            "estimated_hours": 10
+          }
+        ]
+      },
+      {
+        "name": "\u9ad8\u7ea7\u9636\u6bb5 - \u6f0f\u6d1e\u5229\u7528",
+        "level": "advanced",
+        "order_index": 3,
+        "description": "\u638c\u63e1IoT\u7279\u6709\u6f0f\u6d1e\u5229\u7528\u6280\u672f\uff0c\u5305\u62ec\u56fa\u4ef6\u540e\u95e8\u3001\u534f\u8bae\u6a21\u7cca\u6d4b\u8bd5\u3001\u786c\u4ef6\u653b\u51fb\u7b49",
+        "knowledge_points": [
+          {
+            "title": "\u56fa\u4ef6\u540e\u95e8\u53d1\u73b0\u4e0e\u5206\u6790",
+            "principle": "\u56fa\u4ef6\u540e\u95e8\u662f\u5382\u5546\u6216\u653b\u51fb\u8005\u690d\u5165\u7684\u9690\u85cf\u8bbf\u95ee\u673a\u5236\u3002\u5e38\u89c1\u5f62\u5f0f\uff1a\u786c\u7f16\u7801\u8d26\u6237\u3001\u9690\u85cf\u7684telnet/SSH\u670d\u52a1\u3001\u672a\u6587\u6863\u5316\u7684API\u63a5\u53e3\u3001\u52a0\u5bc6\u7684\u7ba1\u7406\u901a\u9053\u3002\u5206\u6790\u65b9\u6cd5\uff1a1) \u53cd\u7f16\u8bd1\u5173\u952e\u4e8c\u8fdb\u5236\uff08\u7528Ghidra\uff09\uff1b2) \u641c\u7d22\u7f51\u7edc\u76d1\u542c\u51fd\u6570\u8c03\u7528\uff1b3) \u5206\u6790\u542f\u52a8\u811a\u672c\u4e2d\u7684\u53ef\u7591\u8fdb\u7a0b\uff1b4) \u6bd4\u8f83\u4e0d\u540c\u7248\u672c\u56fa\u4ef6\u7684\u5dee\u5f02\u3002",
+            "resources": [
+              {"type": "article", "title": "\u56fa\u4ef6\u540e\u95e8\u5206\u6790\u6848\u4f8b", "url": "https://www.pentestpartners.com/security-blog/"},
+              {"type": "book", "title": "\u300aThe IoT Hacker\u2019s Handbook\u300b", "chapter": "Chapter 8-9"},
+              {"type": "video", "title": "Ghidra\u56fa\u4ef6\u9006\u5411\u5b9e\u6218", "url": "https://www.youtube.com/results?search_query=ghidra+firmware+reverse"}
+            ],
+            "tools": ["ghidra", "binwalk", "radare2"],
+            "difficulty": 4,
+            "estimated_hours": 10
+          },
+          {
+            "title": "\u534f\u8bae\u6a21\u7cca\u6d4b\u8bd5",
+            "principle": "\u534f\u8bae\u6a21\u7cca\u6d4b\u8bd5(Fuzzing)\u662f\u53d1\u73b0IoT\u534f\u8bae\u5b9e\u73b0\u6f0f\u6d1e\u7684\u6709\u6548\u624b\u6bb5\u3002\u5411\u76ee\u6807\u670d\u52a1\u53d1\u9001\u5927\u91cf\u7578\u5f62/\u968f\u673a\u6570\u636e\u5305\uff0c\u89c2\u5bdf\u5d29\u6e83\u884c\u4e3a\u3002\u5de5\u5177\uff1aboofuzz\uff08\u7f51\u7edc\u534f\u8bae fuzzer\uff09\u3001AFL\uff08\u8986\u76d6\u7387\u5f15\u5bfc\u7684 fuzzer\uff09\u3002\u5173\u952e\u6b65\u9aa4\uff1a1) \u5efa\u7acb\u534f\u8bae\u6a21\u578b\uff1b2) \u5b9a\u4e49\u53d8\u5f02\u7b56\u7565\uff1b3) \u76d1\u63a7\u76ee\u6807\u72b6\u6001\uff1b4) \u5206\u6790\u5d29\u6e83\u3002",
+            "resources": [
+              {"type": "article", "title": "Boofuzz\u6559\u7a0b", "url": "https://boofuzz.readthedocs.io/"},
+              {"type": "article", "title": "AFL Fuzzing\u6307\u5357", "url": "https://afl-1.readthedocs.io/"},
+              {"type": "book", "title": "\u300aFuzzing: Brute Force Vulnerability Discovery\u300b", "chapter": "\u5168\u4e66"}
+            ],
+            "tools": ["boofuzz", "afl", "wireshark"],
+            "difficulty": 4,
+            "estimated_hours": 8
+          },
+          {
+            "title": "IoT\u8bbe\u5907\u6f0f\u6d1e\u5229\u7528\u5b9e\u6218",
+            "principle": "\u7efc\u5408\u8fd0\u7528\u524d\u9762\u6240\u5b66\u6280\u80fd\uff0c\u5bf9IoT\u8bbe\u5907\u8fdb\u884c\u5b8c\u6574\u7684\u5b89\u5168\u8bc4\u4f30\u548c\u6f0f\u6d1e\u5229\u7528\u3002\u5178\u578b\u6d41\u7a0b\uff1a1) \u4fe1\u606f\u6536\u96c6\u4e0e\u4fa6\u5bdf\uff1b2) \u56fa\u4ef6\u63d0\u53d6\u5206\u6790\uff1b3) \u786c\u4ef6\u63a5\u53e3\u63a2\u7d22\uff1b4) \u53d1\u73b0\u5e76\u5229\u7528\u6f0f\u6d1e\uff1b5) \u7f16\u5199\u62a5\u544a\u3002IoTGoat\u3001DVRF(Damn Vulnerable Router Firmware) \u662f\u7ec3\u4e60\u7684\u597d\u8d44\u6e90\u3002",
+            "resources": [
+              {"type": "article", "title": "IoTGoat\u9776\u573a", "url": "https://github.com/OWASP/IoTGoat"},
+              {"type": "article", "title": "DVRF\u8def\u7531\u5668\u56fa\u4ef6\u9776\u573a", "url": "https://github.com/praetorian-inc/DVRF"},
+              {"type": "book", "title": "\u300aPractical IoT Hacking\u300b", "chapter": "Chapter 10-12"}
+            ],
+            "tools": ["ghidra", "binwalk", "qemu", "gdb-multiarch", "nmap"],
+            "difficulty": 5,
+            "estimated_hours": 15
+          },
+          {
+            "title": "\u4f9b\u5e94\u94fe\u5b89\u5168\u4e0e\u56fa\u4ef6\u7b7e\u540d\u9a8c\u8bc1",
+            "principle": "\u4e86\u89e3\u56fa\u4ef6\u66f4\u65b0\u673a\u5236\u7684\u5b89\u5168\u6027\uff1a\u56fa\u4ef6\u7b7e\u540d\u9a8c\u8bc1\u3001\u5b89\u5168\u542f\u52a8\u94fe(Secure Boot)\u3001OTA\u66f4\u65b0\u5b89\u5168\u3002\u653b\u51fb\u9762\u5305\u62ec\uff1a\u7ed5\u8fc7\u7b7e\u540d\u9a8c\u8bc1\u3001\u4e2d\u95f4\u4eba\u52ab\u6301\u66f4\u65b0\u3001\u4f9b\u5e94\u94fe\u6c61\u67d3\uff08\u5411\u56fa\u4ef6\u6ce8\u5165\u6076\u610f\u4ee3\u7801\uff09\u3002\u5b66\u4e60\u5982\u4f55\u5efa\u7acb\u5b89\u5168\u7684\u56fa\u4ef6\u66f4\u65b0\u6d41\u7a0b\u4ee5\u53ca\u5982\u4f55\u68c0\u6d4b\u653b\u51fb\u3002",
+            "resources": [
+              {"type": "article", "title": "IoT\u56fa\u4ef6\u5b89\u5168\u66f4\u65b0\u6700\u4f73\u5b9e\u8df5", "url": "https://www.nist.gov/publications/guidelines-firmware-updates"},
+              {"type": "book", "title": "\u300aEmbedded Systems Security\u300b", "chapter": "Chapter 6-7"},
+              {"type": "article", "title": "Secure Boot\u539f\u7406\u89e3\u6790", "url": "https://elinux.org/Secure_Boot"}
+            ],
+            "tools": ["openssl", "binwalk", "ghidra"],
+            "difficulty": 5,
+            "estimated_hours": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "PWN\u4e8c\u8fdb\u5236\u6f0f\u6d1e\u5229\u7528\u5b66\u4e60\u8def\u5f84",
+    "domain": "pwn",
+    "description": "\u7cfb\u7edf\u5b66\u4e60\u4e8c\u8fdb\u5236\u6f0f\u6d1e\u5229\u7528\u6280\u672f\uff0c\u4ece\u6808\u6ea2\u51fa\u5230\u5806\u5229\u7528\uff0c\u4ece ROP \u5230\u6c99\u7bb1\u9003\u9038\uff0c\u9010\u6b65\u638c\u63e1 CTF PWN \u8d5b\u9898\u6838\u5fc3\u6280\u80fd",
+    "icon": "\ud83d\udca5",
+    "stages": [
+      {
+        "name": "\u5165\u95e8\u9636\u6bb5 - \u6808\u6ea2\u51fa\u57fa\u7840",
+        "level": "beginner",
+        "order_index": 1,
+        "description": "\u638c\u63e1\u6808\u6ea2\u51fa\u3001\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u3001Shellcode\u7b49\u57fa\u7840\u6280\u80fd",
+        "knowledge_points": [
+          {
+            "title": "\u6808\u7f13\u51b2\u533a\u6ea2\u51fa",
+            "principle": "\u6808\u6ea2\u51fa\u662f\u6700\u7ecf\u5178\u7684\u4e8c\u8fdb\u5236\u6f0f\u6d1e\u3002\u5f53\u7a0b\u5e8f\u5411\u6808\u4e0a\u7f13\u51b2\u533a\u5199\u5165\u8d85\u8fc7\u5176\u5927\u5c0f\u7684\u6570\u636e\u65f6\uff0c\u4f1a\u8986\u76d6\u76f8\u90bb\u5185\u5b58\uff0c\u5305\u62ec\u4fdd\u5b58\u7684\u8fd4\u56de\u5730\u5740\u3002\u653b\u51fb\u8005\u53ef\u4ee5\u63a7\u5236\u8fd4\u56de\u5730\u5740\uff0c\u5c06\u6267\u884c\u6d41\u91cd\u5b9a\u5411\u5230\u6076\u610f\u4ee3\u7801\u3002\u5173\u952e\u6982\u5ff5\uff1a\u51fd\u6570\u8c03\u7528\u7ea6\u5b9a\u3001\u6808\u5e27\u7ed3\u6784\uff08\u5c40\u90e8\u53d8\u91cf\u3001\u4fdd\u5b58\u7684EBP\u3001\u8fd4\u56de\u5730\u5740\uff09\u3001padding\u8ba1\u7b97\u3002\u4fdd\u62a4\u673a\u5236\uff1aCanary\u3001NX\u3001ASLR\u3001PIE\u3002",
+            "resources": [
+              {"type": "article", "title": "\u6808\u6ea2\u51fa\u539f\u7406\u8be6\u89e3", "url": "https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/x86/"},
+              {"type": "book", "title": "\u300aHacking: The Art of Exploitation\u300b", "chapter": "Chapter 2-3"},
+              {"type": "article", "title": "CTF Wiki PWN\u5165\u95e8", "url": "https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/"}
+            ],
+            "tools": ["gdb", "pwndbg", "pwntools", "checksec"],
+            "difficulty": 2,
+            "estimated_hours": 8
+          },
+          {
+            "title": "\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u6f0f\u6d1e",
+            "principle": "\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u6f0f\u6d1e\u53d1\u751f\u5728\u7a0b\u5e8f\u5c06\u7528\u6237\u8f93\u5165\u76f4\u63a5\u4f5c\u4e3a printf \u7b49\u51fd\u6570\u7684\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u65f6\u3002\u653b\u51fb\u8005\u53ef\u4ee5\u4f7f\u7528 %x \u8bfb\u53d6\u6808\u5185\u5b58\u3001%n \u5199\u5165\u4efb\u610f\u5730\u5740\u3002\u5229\u7528\u6280\u5de7\uff1a1) \u6cc4\u9732\u6808\u4e0a\u6570\u636e\uff08\u5982canary\u3001libc\u5730\u5740\uff09\uff1b2) \u4fee\u6539GOT\u8868\u9879\uff1b3) \u4fee\u6539\u8fd4\u56de\u5730\u5740\u3002\u5173\u952e\u662f\u638c\u63e1\u504f\u79fb\u8ba1\u7b97\u548c %hn/%hhn \u5206\u6b21\u5199\u5165\u6280\u672f\u3002",
+            "resources": [
+              {"type": "article", "title": "\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u6f0f\u6d1e\u539f\u7406", "url": "https://ctf-wiki.org/pwn/linux/user-mode/fmtstr/fmtstr-intro/"},
+              {"type": "book", "title": "\u300aThe Shellcoder\u2019s Handbook\u300b", "chapter": "Chapter 5"},
+              {"type": "article", "title": "pwntools\u683c\u5f0f\u5316\u5b57\u7b26\u4e32\u5de5\u5177", "url": "https://docs.pwntools.com/en/stable/fmtstr.html"}
+            ],
+            "tools": ["gdb", "pwndbg", "pwntools"],
+            "difficulty": 2,
+            "estimated_hours": 6
+          },
+          {
+            "title": "Shellcode\u7f16\u5199",
+            "principle": "Shellcode \u662f\u6ce8\u5165\u5230\u76ee\u6807\u8fdb\u7a0b\u4e2d\u6267\u884c\u7684\u673a\u5668\u7801\u3002\u57fa\u672c\u6b65\u9aa4\uff1a1) \u7528\u6c47\u7f16\u7f16\u5199\u7cfb\u7edf\u8c03\u7528\uff08\u5982execve(\"/bin/sh\")\uff09\uff1b2) \u907f\u514d\u7a7a\u5b57\u8282\uff08\\x00\uff09\uff1b3) \u4f7f\u7528\u76f8\u5bf9\u5730\u5740\u3002\u73b0\u4ee3\u7f16\u5199\u65b9\u5f0f\uff1a\u4f7f\u7528 pwntools \u7684 shellcraft \u6a21\u5757\u81ea\u52a8\u751f\u6210\uff0c\u652f\u6301\u591a\u67b6\u6784(x86/x64/ARM/MIPS)\u3002\u4f46\u7406\u89e3\u539f\u7406\u5bf9\u4e8e\u7f16\u5199\u7279\u5b9a\u573a\u666f\u7684shellcode\u81f3\u5173\u91cd\u8981\u3002",
+            "resources": [
+              {"type": "article", "title": "Linux x86 Shellcode\u7f16\u5199\u6307\u5357", "url": "https://www.exploit-db.com/docs/english/13019-shell-code-for-beginners.pdf"},
+              {"type": "book", "title": "\u300aHacking: The Art of Exploitation\u300b", "chapter": "Chapter 5"},
+              {"type": "article", "title": "pwntools shellcraft\u6587\u6863", "url": "https://docs.pwntools.com/en/stable/shellcraft.html"}
+            ],
+            "tools": ["nasm", "pwntools", "gdb"],
+            "difficulty": 2,
+            "estimated_hours": 6
+          },
+          {
+            "title": "GDB\u4e0ePwndbg\u8c03\u8bd5\u6280\u672f",
+            "principle": "GDB \u662f Linux \u4e0b\u6700\u91cd\u8981\u7684\u8c03\u8bd5\u5668\uff0cpwndbg \u662f\u4e13\u4e3a PWN \u4f18\u5316\u7684 GDB \u63d2\u4ef6\u3002\u6838\u5fc3\u6280\u80fd\uff1a1) \u65ad\u70b9\u8bbe\u7f6e(break/b)\uff1b2) \u5185\u5b58\u67e5\u770b(x/fmt)\uff1b3) \u5bc4\u5b58\u5668\u67e5\u770b(info reg)\uff1b4) \u5806\u68c8\u56de\u6eaf(bt)\uff1b5) \u5355\u6b65\u6267\u884c(si/ni)\u3002pwndbg \u63d0\u4f9b\uff1avmmap(\u5185\u5b58\u6620\u5c04)\u3001heap(\u5806\u4fe1\u606f)\u3001bins(\u5806\u7ba1\u7406\u5668\u72b6\u6001)\u3001telescope(\u6808\u67e5\u770b) \u7b49\u5f3a\u5927\u547d\u4ee4\u3002",
+            "resources": [
+              {"type": "article", "title": "Pwndbg\u5b98\u65b9\u6587\u6863", "url": "https://github.com/pwndbg/pwndbg"},
+              {"type": "article", "title": "GDB\u5feb\u901f\u53c2\u8003", "url": "https://darkdust.net/files/GDB%20Cheat%20Sheet.pdf"},
+              {"type": "video", "title": "GDB + Pwndbg \u8c03\u8bd5\u5b9e\u6218", "url": "https://www.youtube.com/results?search_query=pwndbg+tutorial"}
+            ],
+            "tools": ["gdb", "pwndbg", "gef"],
+            "difficulty": 1,
+            "estimated_hours": 4
+          },
+          {
+            "title": "\u4fdd\u62a4\u673a\u5236\u4e0e\u7ed5\u8fc7",
+            "principle": "\u73b0\u4ee3\u7cfb\u7edf\u7684\u5b89\u5168\u4fdd\u62a4\u673a\u5236\uff1a1) NX/DEP - \u6808\u4e0d\u53ef\u6267\u884c\uff0c\u9632\u6b62\u76f4\u63a5\u6267\u884cshellcode\uff1b2) ASLR - \u5730\u5740\u7a7a\u95f4\u968f\u673a\u5316\uff0c\u9632\u6b62\u786c\u7f16\u7801\u5730\u5740\uff1b3) Stack Canary - \u6808\u4fdd\u62a4\u503c\uff0c\u68c0\u6d4b\u6ea2\u51fa\uff1b4) PIE - \u4f4d\u7f6e\u65e0\u5173\u53ef\u6267\u884c\u6587\u4ef6\uff1b5) RELRO - \u91cd\u5b9a\u4f4d\u53ea\u8bfb\uff0c\u4fdd\u62a4GOT\u8868\u3002\u4f7f\u7528checksec\u5de5\u5177\u67e5\u770b\u7a0b\u5e8f\u4fdd\u62a4\u72b6\u6001\u3002\u5404\u79cd\u7ed5\u8fc7\u6280\u672f\u5c06\u5728\u540e\u7eed\u9636\u6bb5\u8be6\u7ec6\u5b66\u4e60\u3002",
+            "resources": [
+              {"type": "article", "title": "\u4e8c\u8fdb\u5236\u4fdd\u62a4\u673a\u5236\u8be6\u89e3", "url": "https://ctf-wiki.org/pwn/linux/user-mode/mitigation/"},
+              {"type": "book", "title": "\u300aA Bug Hunter\u2019s Diary\u300b", "chapter": "Appendix"},
+              {"type": "article", "title": "checksec\u5de5\u5177\u4f7f\u7528", "url": "https://github.com/slimm609/checksec.sh"}
+            ],
+            "tools": ["checksec", "pwntools", "gdb"],
+            "difficulty": 2,
+            "estimated_hours": 5
+          }
+        ]
+      },
+      {
+        "name": "\u8fdb\u9636\u9636\u6bb5 - \u5806\u5229\u7528",
+        "level": "intermediate",
+        "order_index": 2,
+        "description": "\u638c\u63e1\u5806\u5185\u5b58\u7ba1\u7406\u5668\u539f\u7406\u548c\u5806\u6f0f\u6d1e\u5229\u7528\u6280\u672f",
+        "knowledge_points": [
+          {
+            "title": "glibc\u5806\u7ba1\u7406\u5668\u539f\u7406",
+            "principle": "glibc \u7684 ptmalloc2 \u5806\u7ba1\u7406\u5668\u4f7f\u7528 chunk \u4f5c\u4e3a\u57fa\u672c\u5206\u914d\u5355\u5143\u3002\u6bcf\u4e2a chunk \u5305\u542b\uff1aprev_size\u3001size\u3001fd\u3001bk \u7b49\u5b57\u6bb5\u3002\u7a7a\u95f2 chunk \u901a\u8fc7\u5355\u94fe\u8868(fastbins, tcache)\u6216\u53cc\u94fe\u8868(unsorted/small/large bins)\u7ba1\u7406\u3002\u7406\u89e3 chunk \u72b6\u6001\u8f6c\u6362\uff08allocated \u2192 freed \u2192 consolidated\uff09\u548c bins \u7684\u5de5\u4f5c\u673a\u5236\u662f\u5806\u5229\u7528\u7684\u57fa\u7840\u3002",
+            "resources": [
+              {"type": "article", "title": "glibc\u5806\u7ba1\u7406\u5668\u6e90\u7801\u5206\u6790", "url": "https://ctf-wiki.org/pwn/linux/user-mode/heap/ptmalloc2/"},
+              {"type": "book", "title": "\u300aThe Art of Software Security Assessment\u300b", "chapter": "Chapter 6"},
+              {"type": "article", "title": "Heap Exploitation - how2heap", "url": "https://github.com/shellphish/how2heap"}
+            ],
+            "tools": ["gdb", "pwndbg", "pwntools"],
+            "difficulty": 3,
+            "estimated_hours": 10
+          },
+          {
+            "title": "Fastbin Attack",
+            "principle": "Fastbin \u662f\u7528\u4e8e\u5c0f chunk(\u2264128\u5b57\u8282)\u7684\u5355\u94fe\u8868\u7ed3\u6784\uff0c\u4f7f\u7528 LIFO \u7b56\u7565\u3002\u653b\u51fb\u65b9\u5f0f\uff1a1) Fastbin Double Free - \u540c\u4e00\u4e2a chunk \u88ab\u91ca\u653e\u4e24\u6b21\uff0c\u5bfc\u81f4\u5206\u914d\u5668\u8fd4\u56de\u540c\u4e00\u5730\u5740\uff1b2) Fastbin Corruption - \u7be1\u6539\u7a7a\u95f2 chunk \u7684 fd \u6307\u9488\uff0c\u5c06\u4efb\u610f\u5730\u5740\u52a0\u5165 fastbin \u94fe\u8868\uff0c\u5b9e\u73b0\u4efb\u610f\u5730\u5740\u5199\u3002\u5229\u7528\u6761\u4ef6\uff1a\u76ee\u6807\u5730\u5740\u9644\u8fd1\u9700\u8981\u4f2a\u9020\u5408\u6cd5\u7684 size \u5b57\u6bb5\u3002",
+            "resources": [
+              {"type": "article", "title": "Fastbin\u653b\u51fb\u8be6\u89e3", "url": "https://ctf-wiki.org/pwn/linux/user-mode/heap/ptmalloc2/fastbin-attack/"},
+              {"type": "article", "title": "how2heap - fastbin_dup", "url": "https://github.com/shellphish/how2heap/blob/master/glibc_2.31/fastbin_dup.c"},
+              {"type": "video", "title": "Fastbin Attack\u5b9e\u6218\u6f14\u793a", "url": "https://www.youtube.com/results?search_query=fastbin+attack+pwn"}
+            ],
+            "tools": ["gdb", "pwndbg", "pwntools"],
+            "difficulty": 3,
+            "estimated_hours": 8
+          },
+          {
+            "title": "Unsorted Bin Attack",
+            "principle": "Unsorted bin \u662f glibc \u7684\u7f13\u5b58\u673a\u5236\uff0c\u65b0\u91ca\u653e\u7684\u975e fastbin chunk \u9996\u5148\u8fdb\u5165 unsorted bin\u3002\u653b\u51fb\u65b9\u5f0f\uff1a\u901a\u8fc7\u7be1\u6539 unsorted bin chunk \u7684 bk \u6307\u9488\uff0c\u5728 malloc \u65f6\u5411\u4efb\u610f\u5730\u5740\u5199\u5165\u4e00\u4e2a\u5927\u503c\uff08main_arena \u5730\u5740\uff09\u3002\u8fd9\u53ef\u4ee5\u7528\u4e8e\uff1a1) \u6cc4\u9732 libc \u5730\u5740\uff08unsorted bin \u7684 fd/bk \u6307\u5411 main_arena\uff09\uff1b2) \u4fee\u6539\u5168\u5c40\u53d8\u91cf\uff08\u5982 global_max_fast\uff09\u3002",
+            "resources": [
+              {"type": "article", "title": "Unsorted Bin Attack\u539f\u7406", "url": "https://ctf-wiki.org/pwn/linux/user-mode/heap/ptmalloc2/unsorted-bin-attack/"},
+              {"type": "article", "title": "how2heap - unsorted_bin_attack", "url": "https://github.com/shellphish/how2heap/blob/master/glibc_2.31/unsorted_bin_attack.c"},
+              {"type": "book", "title": "\u300aCTF\u7ade\u8d5b\u6743\u5a01\u6307\u5357(Pwn\u7bc7)\u300b", "chapter": "Chapter 5"}
+            ],
+            "tools": ["gdb", "pwndbg", "pwntools"],
+            "difficulty": 4,
+            "estimated_hours": 8
+          },
+          {
+            "title": "Use After Free (UAF)",
+            "principle": "UAF \u6f0f\u6d1e\u53d1\u751f\u5728\u7a0b\u5e8f\u91ca\u653e\u5185\u5b58\u540e\u4ecd\u7136\u4f7f\u7528\u6307\u5411\u8be5\u5185\u5b58\u7684\u6307\u9488\uff08\u60ac\u6302\u6307\u9488\uff09\u3002\u5229\u7528\u6b65\u9aa4\uff1a1) \u5206\u914d\u5bf9\u8c61A\uff1b2) \u91ca\u653e\u5bf9\u8c61A\uff1b3) \u5206\u914d\u5bf9\u8c61B\u5360\u636e\u539f\u6765A\u7684\u4f4d\u7f6e\uff1b4) \u901a\u8fc7\u5bf9\u8c61A\u7684\u65e7\u6307\u9488\u8bbf\u95ee/\u4fee\u6539\u5bf9\u8c61B\u7684\u6570\u636e\u3002\u5e38\u89c1\u4e8e C++ \u865a\u8868\u6307\u9488\u8986\u76d6\u573a\u666f\uff0c\u53ef\u4ee5\u52ab\u6301\u63a7\u5236\u6d41\u3002",
+            "resources": [
+              {"type": "article", "title": "UAF\u6f0f\u6d1e\u539f\u7406\u4e0e\u5229\u7528", "url": "https://ctf-wiki.org/pwn/linux/user-mode/heap/ptmalloc2/use-after-free/"},
+              {"type": "article", "title": "how2heap - use_after_free", "url": "https://github.com/shellphish/how2heap"},
+              {"type": "book", "title": "\u300aCTF\u7ade\u8d5b\u6743\u5a01\u6307\u5357(Pwn\u7bc7)\u300b", "chapter": "Chapter 4"}
+            ],
+            "tools": ["gdb", "pwndbg", "pwntools", "valgrind"],
+            "difficulty": 3,
+            "estimated_hours": 8
+          },
+          {
+            "title": "Tcache\u653b\u51fb",
+            "principle": "glibc 2.26+ \u5f15\u5165\u4e86 tcache (Thread Local Cache)\uff0c\u4e3a\u6bcf\u4e2a\u7ebf\u7a0b\u7ef4\u62a4\u72ec\u7acb\u7684\u7f13\u5b58\u94fe\u8868\u3002tcache \u7684\u5b89\u5168\u68c0\u67e5\u6bd4 fastbin \u66f4\u5c11\uff1a\u65e0 double free \u68c0\u6d4b\uff08glibc<2.29\uff09\uff0c\u65e0 size \u6821\u9a8c\u3002\u653b\u51fb\u65b9\u5f0f\uff1a1) tcache dup - \u7c7b\u4f3c fastbin double free\uff1b2) tcache poisoning - \u7be1\u6539 next \u6307\u9488\u5b9e\u73b0\u4efb\u610f\u5730\u5740\u5206\u914d\uff1b3) tcache house of spirit\u3002glibc 2.32+ \u52a0\u5165\u4e86\u5bc6\u94a5\u4fdd\u62a4\uff0c\u9700\u8981\u6cc4\u9732 heap \u5730\u5740\u7ed5\u8fc7\u3002",
+            "resources": [
+              {"type": "article", "title": "Tcache\u673a\u5236\u4e0e\u653b\u51fb", "url": "https://ctf-wiki.org/pwn/linux/user-mode/heap/ptmalloc2/tcache-attack/"},
+              {"type": "article", "title": "how2heap - tcache\u7cfb\u5217", "url": "https://github.com/shellphish/how2heap"},
+              {"type": "video", "title": "Tcache\u5229\u7528\u5b9e\u6218", "url": "https://www.youtube.com/results?search_query=tcache+attack+pwn"}
+            ],
+            "tools": ["gdb", "pwndbg", "pwntools"],
+            "difficulty": 3,
+            "estimated_hours": 8
+          }
+        ]
+      },
+      {
+        "name": "\u9ad8\u7ea7\u9636\u6bb5 - \u9ad8\u7ea7\u5229\u7528\u6280\u672f",
+        "level": "advanced",
+        "order_index": 3,
+        "description": "\u638c\u63e1 ROP\u3001ret2libc\u3001SROP\u3001\u6c99\u7bb1\u9003\u9038\u7b49\u9ad8\u7ea7\u5229\u7528\u6280\u672f",
+        "knowledge_points": [
+          {
+            "title": "ROP (Return Oriented Programming)",
+            "principle": "ROP \u662f\u5728 NX \u4fdd\u62a4\u4e0b\u7684\u6838\u5fc3\u5229\u7528\u6280\u672f\u3002\u901a\u8fc7\u5728\u7a0b\u5e8f\u4e2d\u5bfb\u627e\u4ee5 ret \u6307\u4ee4\u7ed3\u5c3e\u7684\u4ee3\u7801\u7247\u6bb5\uff08gadgets\uff09\uff0c\u5c06\u5b83\u4eec\u4e32\u8054\u8d77\u6765\u5b9e\u73b0\u4efb\u610f\u64cd\u4f5c\u3002\u6838\u5fc3\u6b65\u9aa4\uff1a1) \u7528 ROPgadget/ropper \u641c\u7d22 gadgets\uff1b2) \u6784\u9020 ROP \u94fe\u8bbe\u7f6e\u5bc4\u5b58\u5668\uff1b3) \u8c03\u7528\u7cfb\u7edf\u51fd\u6570\uff08\u5982 execve\uff09\u3002\u5178\u578b\u573a\u666f\uff1aret2syscall\u3001ret2csu\u3001SROP\u3002",
+            "resources": [
+              {"type": "article", "title": "ROP\u539f\u7406\u4e0e\u5b9e\u8df5", "url": "https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/x86/basic-rop/"},
+              {"type": "book", "title": "\u300aROP is Still Dangerous\u300b (paper)", "chapter": "\u5168\u6587"},
+              {"type": "article", "title": "ROPgadget\u5de5\u5177\u6307\u5357", "url": "https://github.com/JonathanSalwan/ROPgadget"}
+            ],
+            "tools": ["ROPgadget", "ropper", "pwntools", "gdb"],
+            "difficulty": 4,
+            "estimated_hours": 10
+          },
+          {
+            "title": "ret2libc\u6280\u672f",
+            "principle": "ret2libc \u662f\u901a\u8fc7\u8c03\u7528 libc \u4e2d\u7684\u51fd\u6570\uff08\u5982 system, execve\uff09\u6765\u83b7\u53d6 shell \u7684\u6280\u672f\u3002\u5728 ASLR \u5f00\u542f\u65f6\u9700\u8981\u5148\u6cc4\u9732 libc \u5730\u5740\u3002\u5178\u578b\u6d41\u7a0b\uff1a1) \u901a\u8fc7 puts/write \u6cc4\u9732 GOT \u8868\u4e2d\u7684 libc \u51fd\u6570\u5730\u5740\uff1b2) \u8ba1\u7b97 libc \u57fa\u5740\uff1b3) \u8ba1\u7b97 system \u548c \"/bin/sh\" \u7684\u5730\u5740\uff1b4) \u6784\u9020\u7b2c\u4e8c\u6b21 payload \u8c03\u7528 system(\"/bin/sh\")\u3002\u5de5\u5177 LibcSearcher/libc-database \u53ef\u5e2e\u52a9\u8bc6\u522b libc \u7248\u672c\u3002",
+            "resources": [
+              {"type": "article", "title": "ret2libc\u8be6\u89e3", "url": "https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/x86/basic-rop/#ret2libc"},
+              {"type": "article", "title": "libc-database\u4f7f\u7528", "url": "https://github.com/niklasb/libc-database"},
+              {"type": "book", "title": "\u300aCTF\u7ade\u8d5b\u6743\u5a01\u6307\u5357(Pwn\u7bc7)\u300b", "chapter": "Chapter 3"}
+            ],
+            "tools": ["pwntools", "LibcSearcher", "gdb", "one_gadget"],
+            "difficulty": 4,
+            "estimated_hours": 8
+          },
+          {
+            "title": "SROP (Sigreturn Oriented Programming)",
+            "principle": "SROP \u5229\u7528 Linux \u4fe1\u53f7\u673a\u5236\u4e2d\u7684 sigreturn \u7cfb\u7edf\u8c03\u7528\u3002\u5f53\u5185\u6838\u5411\u7528\u6237\u6001\u53d1\u9001\u4fe1\u53f7\u65f6\uff0c\u4f1a\u5728\u6808\u4e0a\u4fdd\u5b58 Signal Frame\uff08\u5305\u542b\u6240\u6709\u5bc4\u5b58\u5668\uff09\uff0csigreturn \u4f1a\u6062\u590d\u8fd9\u4e9b\u5bc4\u5b58\u5668\u3002\u653b\u51fb\u8005\u53ef\u4ee5\u4f2a\u9020 Signal Frame\uff0c\u901a\u8fc7\u4e00\u6b21 sigreturn \u8c03\u7528\u8bbe\u7f6e\u6240\u6709\u5bc4\u5b58\u5668\u503c\uff0c\u4ece\u800c\u6267\u884c\u4efb\u610f\u7cfb\u7edf\u8c03\u7528\u3002\u4f18\u52bf\uff1a\u53ea\u9700\u8981\u4e00\u4e2a gadget\uff08sigreturn\uff09\u5373\u53ef\u63a7\u5236\u6240\u6709\u5bc4\u5b58\u5668\u3002",
+            "resources": [
+              {"type": "article", "title": "SROP\u539f\u7406\u8be6\u89e3", "url": "https://ctf-wiki.org/pwn/linux/user-mode/stackoverflow/x86/advanced-rop/srop/"},
+              {"type": "article", "title": "Framing Signals (SROP\u539f\u59cb\u8bba\u6587)", "url": "https://www.cs.vu.nl/~herb} ortsma/pubs/srop-usenix2014.pdf"},
+              {"type": "book", "title": "\u300aCTF\u7ade\u8d5b\u6743\u5a01\u6307\u5357(Pwn\u7bc7)\u300b", "chapter": "Chapter 6"}
+            ],
+            "tools": ["pwntools", "gdb", "ROPgadget"],
+            "difficulty": 5,
+            "estimated_hours": 8
+          },
+          {
+            "title": "\u6c99\u7bb1\u9003\u9038 (Sandbox Escape)",
+            "principle": "\u6c99\u7bb1\u662f\u901a\u8fc7 seccomp \u7b49\u673a\u5236\u9650\u5236\u7a0b\u5e8f\u53ef\u7528\u7684\u7cfb\u7edf\u8c03\u7528\u3002\u5f53 execve \u88ab\u7981\u6b62\u65f6\uff0c\u9700\u8981\u4f7f\u7528\u5176\u4ed6\u65b9\u5f0f\u8bfb\u53d6 flag\uff1a1) open + read + write (ORW) - \u6253\u5f00\u6587\u4ef6\u3001\u8bfb\u53d6\u5185\u5bb9\u3001\u5199\u5165stdout\uff1b2) \u5229\u7528\u672a\u88ab\u7981\u6b62\u7684\u7cfb\u7edf\u8c03\u7528\uff1b3) \u5229\u7528\u5185\u6838\u6f0f\u6d1e\u7ed5\u8fc7 seccomp\u3002\u4f7f\u7528 seccomp-tools \u5206\u6790 seccomp \u89c4\u5219\uff0c\u786e\u5b9a\u53ef\u7528\u7684\u7cfb\u7edf\u8c03\u7528\u3002",
+            "resources": [
+              {"type": "article", "title": "\u6c99\u7bb1\u9003\u9038\u6280\u672f\u603b\u7ed3", "url": "https://ctf-wiki.org/pwn/linux/user-mode/sandbox/"},
+              {"type": "article", "title": "seccomp-tools\u4f7f\u7528\u6307\u5357", "url": "https://github.com/david942j/seccomp-tools"},
+              {"type": "book", "title": "\u300aCTF\u7ade\u8d5b\u6743\u5a01\u6307\u5357(Pwn\u7bc7)\u300b", "chapter": "Chapter 8"}
+            ],
+            "tools": ["seccomp-tools", "pwntools", "gdb", "strace"],
+            "difficulty": 5,
+            "estimated_hours": 10
+          },
+          {
+            "title": "\u5185\u6838\u6f0f\u6d1e\u5229\u7528\u5165\u95e8",
+            "principle": "\u5185\u6838\u6f0f\u6d1e\u5229\u7528\u662f PWN \u7684\u6700\u9ad8\u9636\u6bb5\u3002Linux \u5185\u6838\u6f0f\u6d1e\u7c7b\u578b\u5305\u62ec\uff1a\u5806\u6ea2\u51fa\u3001UAF\u3001\u7ade\u4e89\u6761\u4ef6\u3001\u4fe1\u606f\u6cc4\u9732\u3002\u5229\u7528\u76ee\u6807\u901a\u5e38\u662f\u63d0\u6743\uff08root\uff09\u3002\u5173\u952e\u6280\u672f\uff1a1) \u4fee\u6539 cred \u7ed3\u6784\u4f53\uff1b2) \u8986\u76d6 modprobe_path\uff1b3) ROP in kernel\u3002\u5b66\u4e60\u73af\u5883\uff1a\u4f7f\u7528 QEMU + busybox \u6784\u5efa\u5185\u6838\u8c03\u8bd5\u73af\u5883\uff0c\u7f16\u5199\u6f0f\u6d1e\u5185\u6838\u6a21\u5757\u8fdb\u884c\u7ec3\u4e60\u3002",
+            "resources": [
+              {"type": "article", "title": "Linux\u5185\u6838\u6f0f\u6d1e\u5229\u7528\u5165\u95e8", "url": "https://ctf-wiki.org/pwn/linux/kernel-mode/basic-knowledge/"},
+              {"type": "article", "title": "Kernel Exploitation\u5b9e\u6218", "url": "https://lkmidas.github.io/posts/20210123-linux-kernel-pwn-part-1/"},
+              {"type": "book", "title": "\u300aA Guide to Kernel Exploitation\u300b", "chapter": "Chapter 1-5"}
+            ],
+            "tools": ["qemu", "gdb", "busybox", "pwntools"],
+            "difficulty": 5,
+            "estimated_hours": 15
+          }
+        ]
+      }
+    ]
+  }
+]
